@@ -4,9 +4,8 @@ class Solution:
         parent = list(range(n))
 
         def find(i):
-            if parent[i] == i:
-                return i
-            parent[i] = find(parent[i])
+            if parent[i] != i:
+                parent[i] = find(parent[i])
             return parent[i]
 
         result = []
