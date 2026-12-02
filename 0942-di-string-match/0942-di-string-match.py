@@ -10,7 +10,6 @@ class Solution:
             else:
                 res.append(high)
                 high -= 1
-            if low == high:
-                res.append(low)
+        res.append(low)
         return res
             
