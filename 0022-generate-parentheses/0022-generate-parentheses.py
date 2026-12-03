@@ -1,20 +1,16 @@
 class Solution:
     def generateParenthesis(self, n: int) -> list[str]:
-        result = []
-        path = []
+        def dfs(left, right, s):
+            if len(s) == n * 2:
+                res.append(s)
+                return 
 
-        def backtrack(open, close):
-            if len(path) == 2 * n:
-                result.append("".join(path))
-                return
-            if open < n:
-                path.append("(")
-                backtrack(open+1, close)
-                path.pop()
-            if close < open:
-                path.append(")")
-                backtrack(open, close+1)
-                path.pop()
-            
-        backtrack(0, 0)
-        return result
+            if left < n:
+                dfs(left + 1, right, s + '(')
+
+            if right < left:
+                dfs(left, right + 1, s + ')')
+
+        res = []
+        dfs(0, 0, '')
+        return res
