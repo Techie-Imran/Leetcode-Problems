@@ -13,8 +13,7 @@ class Solution:
             if i == n - 1:
                 right_avg = 0
             else:
-                right_sum = total_sum - left_sum
-                right_avg = right_sum // (n - i - 1)
+                right_avg = (total_sum - left_sum) // (n - i - 1)
                 
             diff = abs(left_avg - right_avg)
             if diff < min_avg:
