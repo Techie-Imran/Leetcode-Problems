@@ -5,5 +5,4 @@ class Solution:
         nums.sort()
         prod1 = nums[-1]
         prod2 = nums[-2]
-        res =  prod1 * prod2 * (10**5)
-        return res
+        return prod1 * prod2 * (10**5)
