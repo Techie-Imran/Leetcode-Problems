@@ -1,5 +1,7 @@
 class Solution:
     def countPyramids(self, grid: list[list[int]]) -> int:
+        if len(grid) < 2 or len(grid[0]) < 3:
+            return 0
         def count(g):
             m, n = len(g), len(g[0])
             dp = [row[:] for row in g]
